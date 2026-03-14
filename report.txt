@@ -1,0 +1,48 @@
+﻿Technical Report: Student Record Management System
+
+
+
+Introduction
+
+The Student Record Management System is a Java-based application designed to efficiently store, organize and manipulate student data. We use core Java features like Generics, the Collections Framework and Streams to ensure the system is type-safe and scalable.
+
+Requirements
+
+    1. Create a generic class DataStore<T> that can store and retrieve objects of any type.
+    2. Sort the Student Records according to GPA
+    3. Search the Student Records for a particular student.
+    4. Group  the students into two lists by gender. The function returns a Map object that map the gender to the corresponding list of persons.
+
+System Architecture
+
+Student class : A data model with attributes id, name, gpa and gender.
+
+DataStore<T> : A reusable wrapper class that uses Java Generics. 
+
+Main Class : The entry point of the application which includes sorting, searching and mapping functionalities.
+
+
+
+Implementation Details
+
+Data Storage & Generics:
+
+DataStore<T> is a generic class so it is compile-time & type-safe. Also, the use of Arraylist allows dynamic resizing, ensuring that the system can handle a growing number of student records.
+
+Sorting with Comparators: 
+
+The system implements a custom Comparator to sort students by their Grade Point Average(GPA). We sort the students in ascending order. To get descending order we swap the parameters in Double.compare(s1.getGpa(), s2.getGpa()) to Double.compare(s2.getGpa(), s1.getGpa());
+
+Efficient searching : 
+
+The project utilizes the Java Stream API to allow searching by using .filter() combined with .findFirst() allows for a functional approach to data retrieval and if the target is not found we just put null which makes it safe.
+
+Data Grouping : 
+
+The system uses Map API to satisfy the categorization by grouping students by gender requirement. This is done by using Collectors.groupBy which trnasforms the flat list into a Map<String, List<Student>>.
+Report By 
+Shaikh Muhaiminul Hasan
+Id : 2330042113
+Lab Group A
+
+Github link : 
